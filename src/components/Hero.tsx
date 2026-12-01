@@ -1,16 +1,10 @@
 // src/components/Hero.tsx
-import { motion } from "framer-motion";
-import { BangladeshMap } from "./BangladeshMap";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
-
-const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 24 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.8, ease: EASE, delay },
-});
+import { useRef, useState } from "react";
+import { BangladeshMap, BranchSearchBar } from "./BangladeshMap";
 
 export function Hero() {
+  const [selectedBranchId, setSelectedBranchId] = useState<string | null>(null);
+  const heroMapRef = useRef<HTMLDivElement>(null);
   const speedLines = [
     { top: "12%", width: 160, height: 2, duration: 1.8, delay: 0 },
     { top: "22%", width: 240, height: 3, duration: 2.2, delay: 0.6 },
@@ -24,7 +18,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative w-full overflow-hidden pt-20 lg:pt-0 lg:min-h-screen"
+      className="relative w-full overflow-hidden pt-20 lg:min-h-screen"
       style={{
         background:
           "linear-gradient(135deg, #f0f4ff 0%, #f8f9ff 50%, #eef2ff 100%)",
@@ -124,7 +118,7 @@ export function Hero() {
         { size: 4, top: "65%", left: "72%", duration: 9 },
         { size: 5, top: "30%", left: "85%", duration: 12 },
       ].map((p, i) => (
-        <motion.span
+        <span
           key={i}
           aria-hidden
           className="pointer-events-none absolute rounded-full"
@@ -134,13 +128,12 @@ export function Hero() {
             top: p.top,
             left: p.left,
             backgroundColor: "rgba(0,48,135,0.25)",
+            animation: `yrcFloat ${p.duration}s ease-in-out infinite`,
           }}
-          animate={{ y: [0, -25, 0] }}
-          transition={{ duration: p.duration, repeat: Infinity, ease: "easeInOut" }}
         />
       ))}
 
-      <div className="relative z-[1] mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:min-h-screen lg:grid-rows-1 lg:items-stretch lg:grid-cols-[55fr_45fr] lg:gap-10 lg:px-10">
+      <div className="relative z-[1] mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:min-h-[calc(100vh-5rem)] lg:grid-rows-1 lg:items-stretch lg:grid-cols-[55fr_45fr] lg:gap-10 lg:px-10">
         
         {/* dashed divider between columns */}
         <div
@@ -154,59 +147,51 @@ export function Hero() {
         />
 
         {/* LEFT COLUMN (Text) */}
-        <div className="relative order-2 flex h-full w-full flex-col justify-center py-12 lg:order-1 lg:py-0">
+        <div className="relative order-2 flex h-full w-full flex-col justify-center py-12 lg:order-1 lg:py-6">
           {/* red vertical line */}
-          <motion.div
-            initial={{ scaleY: 0 }}
-            animate={{ scaleY: 1 }}
-            transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
-            style={{ transformOrigin: "top" }}
-            className="absolute left-0 top-12 bottom-12 w-[3px] overflow-hidden bg-[#e60012] lg:top-0 lg:bottom-0 lg:left-0"
+          <div
+            className="yrc-hero-line-enter absolute left-0 top-12 bottom-12 w-[3px] overflow-hidden bg-[#e60012] lg:top-0 lg:bottom-0 lg:left-0"
           >
             <span className="yrc-line-shimmer" aria-hidden />
-          </motion.div>
+          </div>
 
           <div className="pl-8 sm:pl-10 lg:pl-16">
             <span aria-hidden className="mb-4 block h-[2px] w-20 bg-[#e60012] lg:hidden" />
-            <motion.span
-              {...fadeUp(0.1)}
-              className="inline-flex w-fit items-center gap-2 rounded-full bg-[#e60012] px-4 py-1.5 text-[12px] font-medium text-white"
+            <span
+              className="yrc-hero-fade-up inline-flex w-fit items-center gap-2 rounded-full bg-[#e60012] px-4 py-1.5 text-[12px] font-medium text-white"
+              style={{ animationDelay: "0.1s" }}
             >
               🏍 Bangladesh's #1 Riding Community
-            </motion.span>
+            </span>
 
             <h1
               className="mt-4 font-display text-[52px] tracking-wide lg:text-[96px]"
               style={{ color: "#003087", lineHeight: 1.05 }}
             >
-              <motion.span {...fadeUp(0.2)} className="block">
+              <span className="yrc-hero-fade-up block" style={{ animationDelay: "0.2s" }}>
                 BORN TO RIDE.
-              </motion.span>
-              <motion.span {...fadeUp(0.35)} className="block">
+              </span>
+              <span className="yrc-hero-fade-up block" style={{ animationDelay: "0.35s" }}>
                 BUILT FOR
-              </motion.span>
-              <motion.span
-                {...fadeUp(0.5)}
-                className="block"
-                style={{ color: "#e60012" }}
+              </span>
+              <span
+                className="yrc-hero-fade-up block"
+                style={{ color: "#e60012", animationDelay: "0.5s" }}
               >
                 BROTHERHOOD.
-              </motion.span>
+              </span>
             </h1>
 
-            <motion.p
-              {...fadeUp(0.7)}
-              className="mt-5 mb-8 max-w-xl font-sans text-[18px] leading-relaxed"
-              style={{ color: "#555" }}
+            <p
+              className="yrc-hero-fade-up mt-5 mb-8 max-w-xl font-sans text-[18px] leading-relaxed"
+              style={{ color: "#555", animationDelay: "0.7s" }}
             >
-              472,000+ riders. 47 branches. One family. #Yes_Yamaha
-            </motion.p>
+              531,000+ riders. 84 branches. One family. #Yes_Yamaha
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.85, type: "spring", stiffness: 90, damping: 16 }}
-              className="mt-8 flex flex-wrap gap-4"
+            <div
+              className="yrc-hero-fade-up mt-8 flex flex-wrap gap-4"
+              style={{ animationDelay: "0.85s" }}
             >
               <a
                 href="#events"
@@ -223,12 +208,12 @@ export function Hero() {
               >
                 Join Facebook Group
               </a>
-            </motion.div>
+            </div>
           </div>
         </div>
 
         {/* RIGHT COLUMN (Map) */}
-        <div className="relative order-1 flex w-full items-center justify-center pt-8 pb-4 lg:order-2 lg:h-full lg:py-0">
+        <div className="relative order-1 flex w-full flex-col items-center justify-center pt-2 pb-4 lg:order-2 lg:py-6">
           {/* soft navy radial glow behind whole column - BLUR REMOVED */}
           <div
             aria-hidden
@@ -237,15 +222,20 @@ export function Hero() {
               background: "radial-gradient(circle at 50% 50%, rgba(0,48,135,0.10) 0%, rgba(0,48,135,0) 70%)",
             }}
           />
+
+          <div className="relative z-30 mb-3 w-full max-w-[360px] sm:max-w-[400px] lg:max-w-[440px]">
+            <BranchSearchBar
+              selectedBranchId={selectedBranchId}
+              onSelectBranch={setSelectedBranchId}
+            />
+          </div>
           
-          <div className="relative w-full max-w-[400px] min-h-[420px] lg:min-h-0 lg:max-w-none lg:h-auto lg:max-h-[520px] lg:aspect-[560/480]">
+          <div className="relative z-10 w-full max-w-[360px] h-[340px] sm:max-w-[400px] sm:h-[390px] lg:max-w-[480px] lg:h-[clamp(300px,calc(100vh-13rem),440px)]">
             {/* rotating ring */}
-            <motion.svg
+            <svg
               aria-hidden
               viewBox="0 0 600 600"
-              className="absolute inset-0 h-full w-full pointer-events-none"
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
+              className="yrc-spin-slow absolute inset-0 h-full w-full pointer-events-none"
             >
               <circle
                 cx="300"
@@ -257,16 +247,17 @@ export function Hero() {
                 strokeWidth="1.5"
                 strokeDasharray="4 10"
               />
-            </motion.svg>
+            </svg>
 
-            <motion.div
-              initial={{ opacity: 0, x: 60, scale: 1.05 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              transition={{ duration: 1, ease: EASE, delay: 0.3 }}
-              className="relative h-full w-full flex flex-col justify-center"
-            >
-              <BangladeshMap height="100%" />
-            </motion.div>
+            <div className="yrc-hero-map-enter absolute inset-0 h-full w-full">
+              <BangladeshMap
+                height="100%"
+                showSearch={false}
+                selectedBranchId={selectedBranchId}
+                onSelectBranch={setSelectedBranchId}
+                mapContainerRef={heroMapRef}
+              />
+            </div>
           </div>
         </div>
       </div>

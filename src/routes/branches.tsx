@@ -278,7 +278,7 @@ function BranchesPage() {
         {/* Main Content (Wrapped in relative z-10 so it sits above the decorations) */}
         <div className="relative z-10 mx-auto max-w-7xl flex flex-col items-center">
           
-          <BangladeshMap height={500} />
+          <BangladeshMap height={560} />
 
           {/* Legend & Stats Bar */}
           <div 

@@ -456,3 +456,75 @@ html {
   animation: yrcGlitch 0.2s infinite;
   color: #e60012 !important;
 }
+
+/* Hero entrance animations (always visible at opacity 1, resilient to hydration/iframe timing) */
+@keyframes yrcHeroFadeUp {
+  from {
+    opacity: 1;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.yrc-hero-fade-up {
+  opacity: 1;
+  animation: yrcHeroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes yrcHeroMapEnter {
+  from {
+    opacity: 1;
+    transform: translateX(32px) scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.yrc-hero-map-enter {
+  opacity: 1;
+  animation: yrcHeroMapEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes yrcHeroLineEnter {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.yrc-hero-line-enter {
+  transform-origin: top;
+  animation: yrcHeroLineEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+@keyframes yrcSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.yrc-spin-slow {
+  animation: yrcSpinSlow 20s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yrc-hero-fade-up,
+  .yrc-hero-map-enter,
+  .yrc-hero-line-enter,
+  .yrc-spin-slow {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+

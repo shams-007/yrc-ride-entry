@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import "../styles.css";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ScrollProgress } from "../components/ScrollProgress";
@@ -35,7 +36,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -79,23 +80,40 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "yrc" },
-      { name: "description", content: "YRC.BD Welcome is a React application showcasing the Yamaha Riders Club Bangladesh's navbar and hero section." },
+      {
+        name: "description",
+        content:
+          "YRC.BD Welcome is a React application showcasing the Yamaha Riders Club Bangladesh's navbar and hero section.",
+      },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "yrc" },
-      { property: "og:description", content: "YRC.BD Welcome is a React application showcasing the Yamaha Riders Club Bangladesh's navbar and hero section." },
+      {
+        property: "og:description",
+        content:
+          "YRC.BD Welcome is a React application showcasing the Yamaha Riders Club Bangladesh's navbar and hero section.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "yrc" },
-      { name: "twitter:description", content: "YRC.BD Welcome is a React application showcasing the Yamaha Riders Club Bangladesh's navbar and hero section." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ee5dc24c-09e3-45dd-8f19-d83a9c6a94d0/id-preview-8789030f--8699a24b-5f70-4086-b247-eeeef03ee298.lovable.app-1782417061082.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ee5dc24c-09e3-45dd-8f19-d83a9c6a94d0/id-preview-8789030f--8699a24b-5f70-4086-b247-eeeef03ee298.lovable.app-1782417061082.png" },
+      {
+        name: "twitter:description",
+        content:
+          "YRC.BD Welcome is a React application showcasing the Yamaha Riders Club Bangladesh's navbar and hero section.",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ee5dc24c-09e3-45dd-8f19-d83a9c6a94d0/id-preview-8789030f--8699a24b-5f70-4086-b247-eeeef03ee298.lovable.app-1782417061082.png",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ee5dc24c-09e3-45dd-8f19-d83a9c6a94d0/id-preview-8789030f--8699a24b-5f70-4086-b247-eeeef03ee298.lovable.app-1782417061082.png",
+      },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
+      ...(import.meta.env.PROD ? [{ rel: "stylesheet", href: appCss }] : []),
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
